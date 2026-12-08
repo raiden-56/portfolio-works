@@ -4,7 +4,7 @@ import { FAVORITE_PROJECTS } from '../data/projects';
 
 const STORAGE_KEY = 'ganesh-works:prefs';
 const PERSISTED = ['favoriteIds', 'hiddenIds', 'themeMode', 'sort'];
-const VERSION = 9; // v3 light default theme; v4 seeded the starting favourites; v5 added HomeHub; v6 the GitHub Pages apps; v7 LeaveFlow; v8 ClaimPilot; v9 Study Hub
+const VERSION = 10; // v3 light default theme; v4 seeded the starting favourites; v5 added HomeHub; v6 the GitHub Pages apps; v7 LeaveFlow; v8 ClaimPilot; v9 Study Hub; v10 SANTHE
 
 // Favourites added in each storage version, merged into what a browser already saved.
 const NEW_FAVORITES = {
@@ -14,6 +14,7 @@ const NEW_FAVORITES = {
   7: ['leaveflow'],
   8: ['claimpilot'],
   9: ['studyhub'],
+  10: ['sante'],
 };
 
 function loadPrefs() {

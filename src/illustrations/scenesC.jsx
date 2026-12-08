@@ -1,5 +1,5 @@
 // One-of-a-kind scenes, part 3 (projects added Nov 2026). Each takes the project's palette `p`.
-import { At, Avatar, GOLD, GOLD_D, HEART, INK, LEAF_PATH, LINE, MUTE, PIN, RED, SURF, TSHIRT, W, d } from './kit';
+import { At, Avatar, GOLD, GOLD_D, HEART, INK, LEAF, LEAF_PATH, LINE, MUTE, PIN, RED, SURF, TSHIRT, W, d } from './kit';
 
 const SANS = 'Poppins, sans-serif';
 
@@ -1212,6 +1212,181 @@ export function GateBadge({ p }) {
             <rect className={i === 2 ? 'ill-type' : undefined} x={-28} y={-14 + i * 12} width={i === 1 ? 44 : 60} height={4} rx={2} fill={LINE} />
           </g>
         ))}
+      </At>
+    </g>
+  );
+}
+
+/** An arched invitation card under swaying marigold strings, flickering diyas and an envelope with a
+ *  wax seal — The Invitation Atelier's cinematic invitation and wishes sites. */
+export function InvitationArch({ p }) {
+  const strings = [96, 152, 248, 304];
+  const diyas = [118, 282];
+  return (
+    <g>
+      {/* Marigold strings */}
+      {strings.map((x, i) => (
+        <At key={x} x={x} y={60} cls="ill-sway" delay={-i * 0.6}>
+          <line x1={0} y1={0} x2={0} y2={-40} stroke="transparent" />
+          {Array.from({ length: 6 }, (_, k) => (
+            <circle key={k} cx={0} cy={k * 10} r={4.5} fill={k % 2 ? GOLD : p.accent} />
+          ))}
+        </At>
+      ))}
+
+      {/* Invitation card with an arched top */}
+      <g className="ill-float-sm">
+        <path d="M150 230 V112 C150 80 174 62 200 62 C226 62 250 80 250 112 V230 Z" fill={W} />
+        <path d="M162 222 V116 C162 90 180 76 200 76 C220 76 238 90 238 116 V222 Z" fill="none" stroke={p.mainLight} strokeWidth={2} />
+        <circle cx={200} cy={104} r={14} fill="none" stroke={p.main} strokeWidth={2} />
+        <circle cx={200} cy={104} r={6} fill={p.accent} />
+        {[0, 45, 90, 135].map((a) => (
+          <ellipse key={a} cx={200} cy={104} rx={3} ry={12} fill="none" stroke={p.main} strokeWidth={1.5} transform={`rotate(${a} 200 104)`} />
+        ))}
+        <rect x={176} y={132} width={48} height={7} rx={3.5} fill={p.mainDark} />
+        <rect x={184} y={146} width={32} height={4} rx={2} fill={LINE} />
+        <rect x={172} y={160} width={56} height={4} rx={2} fill={LINE} />
+        <rect x={180} y={170} width={40} height={4} rx={2} fill={LINE} />
+        <rect x={178} y={192} width={44} height={14} rx={7} fill={p.main} />
+      </g>
+
+      {/* Diyas */}
+      {diyas.map((x, i) => (
+        <At key={x} x={x} y={232}>
+          <path d="M-18 -4 C-14 10 14 10 18 -4 Z" fill={GOLD_D} />
+          <ellipse className="ill-blink" style={d(i * 0.4)} cx={0} cy={-12} rx={4} ry={8} fill={GOLD} />
+        </At>
+      ))}
+
+      {/* Envelope with a wax seal */}
+      <At x={326} y={160} r={8} cls="ill-float" delay={-1.6}>
+        <rect x={-34} y={-22} width={68} height={44} rx={5} fill={p.mainLight} />
+        <path d="M-34 -22 L0 4 L34 -22" fill="none" stroke={p.main} strokeWidth={2} />
+        <circle cx={0} cy={4} r={8} fill={p.accent} />
+      </At>
+      <At x={70} y={164} r={-8} cls="ill-float" delay={-0.8}>
+        <rect x={-26} y={-20} width={52} height={40} rx={5} fill={W} />
+        <path d={HEART} fill={RED} transform="scale(0.9)" />
+      </At>
+    </g>
+  );
+}
+
+/** A dumbbell lifting, a heart-rate line, a member checking in with a QR code and a weekly progress
+ *  ring — FITCORE's gym, trainers and members in one place. */
+export function GymPulse({ p }) {
+  const qr = [1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1];
+  return (
+    <g>
+      {/* Heart-rate line */}
+      <path className="ill-march" d="M40 150 H58 L70 120 L84 180 L98 104 L112 166 L122 150 H360" fill="none" stroke={p.mainLight} strokeWidth={3} strokeDasharray="8 6" strokeLinejoin="round" />
+
+      {/* Dumbbell */}
+      <At x={200} y={150} cls="ill-bob">
+        <rect x={-56} y={-5} width={112} height={10} rx={5} fill={INK} />
+        {[-1, 1].map((s) => (
+          <g key={s}>
+            <rect x={s * 36 - 7} y={-30} width={14} height={60} rx={4} fill={p.main} />
+            <rect x={s * 50 - 6} y={-22} width={12} height={44} rx={4} fill={p.mainDark} />
+          </g>
+        ))}
+      </At>
+
+      {/* QR check-in */}
+      <At x={84} y={224} cls="ill-float" delay={-1.1}>
+        <rect x={-36} y={-28} width={72} height={56} rx={8} fill={W} />
+        {qr.map((on, i) =>
+          on ? <rect key={i} x={-28 + (i % 4) * 9} y={-20 + Math.floor(i / 4) * 9} width={8} height={8} rx={1} fill={INK} /> : null,
+        )}
+        <circle cx={22} cy={-4} r={9} fill={p.main} />
+        <path className="ill-draw" d="M18 -4 l3 3 l6 -7" fill="none" stroke={W} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+      </At>
+
+      {/* Weekly progress */}
+      <At x={326} y={84} cls="ill-float" delay={-2.2}>
+        <circle r={30} fill={W} />
+        <circle r={22} fill="none" stroke={SURF} strokeWidth={7} />
+        <circle className="ill-draw" r={22} fill="none" stroke={p.accent} strokeWidth={7} strokeLinecap="round" pathLength={1} transform="rotate(-90)" />
+        <text y={4} textAnchor="middle" fontSize={11} fontWeight={800} fill={INK} fontFamily={SANS}>
+          4/5
+        </text>
+      </At>
+
+      {/* Class slots */}
+      <At x={322} y={226} cls="ill-float" delay={-0.4}>
+        <rect x={-46} y={-26} width={92} height={52} rx={8} fill={W} />
+        {[0, 1, 2].map((i) => (
+          <rect key={i} className="ill-bar" style={d(i * 0.3)} x={-34 + i * 24} y={-14} width={18} height={28} rx={4} fill={i === 1 ? p.accent : p.mainLight} />
+        ))}
+      </At>
+    </g>
+  );
+}
+
+/** A delivery scooter with a crate of groceries, a 10-minute timer, a dark store and a local shop
+ *  pinned on the map — SANTHE's quick commerce for Gadag. */
+export function QuickCart({ p }) {
+  const wheel = (cx, cy) => (
+    <g key={cx}>
+      <circle cx={cx} cy={cy} r={12} fill={INK} />
+      <g className="ill-wheel">
+        <circle cx={cx} cy={cy} r={5} fill={W} />
+        <rect x={cx - 1.25} y={cy - 5} width={2.5} height={10} fill={MUTE} />
+      </g>
+    </g>
+  );
+  return (
+    <g>
+      {/* Road */}
+      <g className="ill-road">
+        {Array.from({ length: 9 }, (_, i) => (
+          <rect key={i} x={i * 60} y={250} width={30} height={5} rx={2.5} fill={W} opacity={0.8} />
+        ))}
+      </g>
+
+      {/* Scooter with a grocery crate */}
+      <g className="ill-bob">
+        <rect x={126} y={150} width={60} height={46} rx={6} fill={p.main} />
+        <rect x={132} y={156} width={48} height={8} rx={4} fill={p.mainDark} opacity={0.6} />
+        {/* produce */}
+        <circle cx={142} cy={146} r={9} fill={RED} />
+        <path d={LEAF_PATH} fill={LEAF} transform="translate(160 150) scale(0.32)" />
+        <circle cx={172} cy={145} r={8} fill={GOLD} />
+        <path d="M120 206 H232 C240 206 246 200 246 192 L236 168 H214" fill="none" stroke={p.accent} strokeWidth={10} strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M214 168 L226 136" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+        <rect x={218} y={128} width={20} height={6} rx={3} fill={INK} />
+        {wheel(140, 222)}
+        {wheel(236, 222)}
+      </g>
+
+      {/* Ten-minute timer */}
+      <At x={92} y={96} cls="ill-float" delay={-1.3}>
+        <circle r={28} fill={W} />
+        <circle r={21} fill="none" stroke={SURF} strokeWidth={6} />
+        <circle className="ill-draw" r={21} fill="none" stroke={p.accent} strokeWidth={6} strokeLinecap="round" pathLength={1} transform="rotate(-90)" />
+        <text y={2} textAnchor="middle" fontSize={13} fontWeight={800} fill={INK} fontFamily={SANS}>
+          10
+        </text>
+        <text y={13} textAnchor="middle" fontSize={7} fontWeight={600} fill={MUTE} fontFamily={SANS}>
+          min
+        </text>
+      </At>
+
+      {/* Dark store and local shop on the map */}
+      <At x={292} y={102} cls="ill-float" delay={-2}>
+        <rect x={-44} y={-30} width={88} height={60} rx={8} fill={W} />
+        <path d="M-44 4 C-20 -6 0 14 20 2 S38 -10 44 -4" stroke={SURF} strokeWidth={6} fill="none" />
+        <At x={-18} y={6} s={0.55} cls="ill-bounce">
+          <path d={PIN} fill={p.main} />
+        </At>
+        <At x={20} y={4} s={0.55} cls="ill-bounce" delay={-0.6}>
+          <path d={PIN} fill={p.accent} />
+        </At>
+      </At>
+      <At x={340} y={198} cls="ill-pop">
+        <rect x={-24} y={-18} width={48} height={36} rx={4} fill={W} />
+        <path d="M-28 -18 H28 L22 -30 H-22 Z" fill={p.accent} />
+        <rect x={-8} y={0} width={16} height={18} fill={p.mainDark} />
       </At>
     </g>
   );

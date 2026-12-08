@@ -57,6 +57,8 @@ export const PALETTES = {
   laterite: pal('#b8411f', '#7f2c14', '#f2c8b8', '#fdf3ef', '#f8ddd2', '#1f0c07', '#43190e', '#0e7c6b', '#a6e3d6'),
   // Nexora's mint with an indigo accent
   mint: pal('#12a37b', '#0b6e53', '#b4ead8', '#effaf6', '#d3f2e7', '#07150f', '#0f3326', '#6366f1', '#c7d2fe'),
+  // The Invitation Atelier's champagne gold with a burgundy accent
+  champagne: pal('#a8874a', '#6f5a2e', '#ecdcb6', '#fbf7ee', '#f1e6cc', '#1a1408', '#3a2e16', '#9f1239', '#fecdd3'),
 };
 
 export const d = (s) => ({ animationDelay: `${s}s` });

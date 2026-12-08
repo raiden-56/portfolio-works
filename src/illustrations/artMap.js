@@ -79,6 +79,9 @@ const ART = {
   'travel-mate': art(C.TripPlanner, 'forest', 'hills', 'clouds'),
   'near-me': art(C.RadarNearby, 'orange', 'grid', 'dots'),
   'visitor-management': art(C.GateBadge, 'sage', 'arch', 'dots'),
+  'fit-core': art(C.GymPulse, 'lime', 'squares', 'lines'),
+  'wedding-invitation': art(C.InvitationArch, 'champagne', 'arch', 'sparkle'),
+  sante: art(C.QuickCart, 'forest', 'circle', 'dots'),
 };
 
 const CATEGORY_ICON = {

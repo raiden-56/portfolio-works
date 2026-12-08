@@ -14,6 +14,7 @@ export const FAVORITE_PROJECTS = [
   "tripore",
   "organization-tree",
   "homehub",
+  "sante",
   "studyhub",
   "claimpilot",
   "leaveflow",
@@ -38,6 +39,45 @@ export const CATEGORIES = [
 ];
 
 const raw = [
+  {
+    name: "sante",
+    title: "SANTHE",
+    image: null,
+    url: "https://raiden-56.github.io/sante/",
+    source: "GitHub",
+    publishedAt: "2026-12-08",
+    category: "E-commerce",
+    featured: true,
+    description:
+      "Multi-vendor quick-commerce PWA for Gadag: local shops and dark stores in one storefront, with 5 role areas.",
+    tags: ["Quick commerce", "PWA", "Multi-vendor"],
+  },
+  {
+    name: "wedding-invitation",
+    title: "The Invitation Atelier",
+    image: null,
+    url: "https://raiden-56.github.io/wedding-invitation/",
+    source: "GitHub",
+    publishedAt: "2026-11-30",
+    category: "Website",
+    featured: true,
+    description:
+      "17 cinematic Indian invitation and wishes sites (weddings, birthdays, baby, naming, family) opened from one dashboard.",
+    tags: ["React 19", "Framer Motion", "Tailwind CSS 4"],
+  },
+  {
+    name: "fit-core",
+    title: "FITCORE",
+    image: null,
+    url: "https://raiden-56.github.io/fit-core/",
+    source: "GitHub",
+    publishedAt: "2026-12-08",
+    category: "Business",
+    featured: true,
+    description:
+      "Multi-tenant gym SaaS: memberships, class booking, QR check-in, workout & meal plans, progress and Razorpay payments.",
+    tags: ["Gym management", "Multi-tenant SaaS", "QR attendance"],
+  },
   {
     name: "visitor-management",
     title: "GateFlow",
