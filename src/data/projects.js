@@ -53,8 +53,8 @@ const raw = [
     category: "Business",
     featured: true,
     description:
-      "Browser-based interior design studio — draw a 2D floor plan, see it in 3D, walk through it and share it with clients.",
-    tags: ["3D", "Floor plans", "AI"],
+      "Browser studio for interior designers: plan in 2D, walk it in 3D, render, price it and send clients a link to approve.",
+    tags: ["3D", "Floor plans", "Client approval"],
   },
   {
     name: "sante",

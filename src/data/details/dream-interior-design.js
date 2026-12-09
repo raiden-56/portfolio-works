@@ -6,152 +6,171 @@ import SmartToyRoundedIcon from '@mui/icons-material/SmartToyRounded';
 import HomeWorkRoundedIcon from '@mui/icons-material/HomeWorkRounded';
 import ChairRoundedIcon from '@mui/icons-material/ChairRounded';
 import PaletteRoundedIcon from '@mui/icons-material/PaletteRounded';
-import ImageRoundedIcon from '@mui/icons-material/ImageRounded';
-import PictureAsPdfRoundedIcon from '@mui/icons-material/PictureAsPdfRounded';
 import ShareRoundedIcon from '@mui/icons-material/ShareRounded';
 import GroupsRoundedIcon from '@mui/icons-material/GroupsRounded';
-import CloudSyncRoundedIcon from '@mui/icons-material/CloudSyncRounded';
-import TourRoundedIcon from '@mui/icons-material/TourRounded';
-import DesignServicesRoundedIcon from '@mui/icons-material/DesignServicesRounded';
-import ConstructionRoundedIcon from '@mui/icons-material/ConstructionRounded';
-import LockRoundedIcon from '@mui/icons-material/LockRounded';
-import RocketLaunchRoundedIcon from '@mui/icons-material/RocketLaunchRounded';
+import LoginRoundedIcon from '@mui/icons-material/LoginRounded';
+import DashboardRoundedIcon from '@mui/icons-material/DashboardRounded';
+import CalculateRoundedIcon from '@mui/icons-material/CalculateRounded';
+import SavingsRoundedIcon from '@mui/icons-material/SavingsRounded';
+import ThreeSixtyRoundedIcon from '@mui/icons-material/ThreeSixtyRounded';
+import LayersRoundedIcon from '@mui/icons-material/LayersRounded';
+import StorefrontRoundedIcon from '@mui/icons-material/StorefrontRounded';
+import RateReviewRoundedIcon from '@mui/icons-material/RateReviewRounded';
+import AdminPanelSettingsRoundedIcon from '@mui/icons-material/AdminPanelSettingsRounded';
+import CameraAltRoundedIcon from '@mui/icons-material/CameraAltRounded';
+import DnsRoundedIcon from '@mui/icons-material/DnsRounded';
 
-// Case study for https://github.com/raiden-56/Interior-design (Interior Studio).
-// Screenshots are frames from the repo's own recorded user manual (apps/site/public/user-manual.mp4).
+// Case study for https://github.com/raiden-56/Interior-design (Interior Studio), as of commit ea1dc22.
+// Live studio: https://interior-design-lemon-one.vercel.app (Vercel). It opens on /login and has no guest mode.
+// Screenshots: the hosted accounts are not ours to use, so apps/web was built and served on localhost
+// (`next build` + `next start`) with AUTH_SECRET and AUTH_ACCOUNTS set for that one process only: a throwaway
+// super-admin test account whose random password was generated in the capture script and typed only into the
+// localhost sign-in page. No backend was run (projects are kept in the browser). Everything shown was made through
+// the UI: three projects from the plan gallery (3 BHK apartment, two-storey house, modern elevation), a "Budget fit"
+// design option built from the sample products that ship in apps/web/public/catalogue, and a view-only client link
+// for a made-up client ("Asha Rao") opened in a separate, signed-out browser profile. No API key was entered and
+// nothing was sent anywhere. Captured at 1440×770 with puppeteer-core in headless Chrome on the laptop's graphics
+// card (ANGLE/D3D11); the floor-plan shot uses the light theme, the rest the default dark theme. The photoreal
+// render is the app's own path tracer at HD, High quality. Nothing was hidden with CSS.
 const shot = (file) => `/projects/dream-interior-design/${file}`;
 
 export default {
   product: 'Interior Studio',
   accent: '#0284c7',
   tagline:
-    'Draw a floor plan in 2D, see it in 3D instantly, walk through it in first person and share it with clients — all inside the browser.',
-  cover: shot('03-floor-plan.webp'),
+    'Design a home in the browser, walk a client through it, then price it, fit it to their budget and send a link they can approve from their phone.',
+  cover: shot('04-3d-dollhouse.webp'),
   overview: [
-    'Dream Interior Design (Interior Studio) is a browser-based design studio for homes and interiors. You draw walls, doors, windows and rooms on a 2D plan, furnish it from a catalogue of 70+ real-sized pieces, and the same model appears in 3D in real time — no export step, no second tool.',
-    'From there you can step inside the design and walk it like a game, ask an AI assistant to furnish or restyle a room, export to-scale PDF and DXF drawings for contractors, and send a watermarked, read-only link to a client that expires when you choose.',
+    'Dream Interior Design (Interior Studio) is a browser-based studio for interior designers. You start from one of twelve furnished house plans (1 to 3 BHK flats, a duplex, a two-storey house and three finished street elevations) or a blank canvas, draw walls, doors, windows and rooms on a 2D plan, and furnish it from a catalogue of 100+ pieces modelled from real parts. The same model is the 3D view, with a dollhouse wall cut, an exterior view, every storey pulled apart, a sun you move through the day and clouds, and a first-person walkthrough with doors, stairs, a lift and a minimap. A path tracer turns any view into a photoreal render, and 360° panoramas and phone AR put a piece or a whole room at real size in the client’s own room.',
+    'What sets it apart is that it carries on after the drawing is done. Typical home planners stop at a plan and a render, and the closest project in this portfolio, SpaceFlow, uses 3D to book desks in a building that already exists. Interior Studio works out a bill of quantities from the design (paint, flooring, skirting, doors, furniture, fee and GST), suggests cheaper or better products from sellers to fit a budget, keeps design options side by side, and sends a signed, watermarked client link with a shopping list where the client approves or questions each piece and sends the answer back. It also has five account roles, a branded proposal PDF, lead capture and an AI plan builder that works with your own Claude or OpenAI key or over MCP. The live demo opens on a sign-in page with no guest mode; clients never need an account.',
   ],
   highlights: [
-    { value: 70, suffix: '+', label: 'Furniture pieces' },
-    { value: 6, label: 'Ready-made home plans' },
-    { value: 25, label: 'Guided-tour stops' },
-    { value: 3, label: 'User roles' },
+    { value: 12, label: 'Furnished house plans' },
+    { value: 100, suffix: '+', label: 'Catalogue pieces' },
+    { value: 100, suffix: '+', label: 'Materials and finishes' },
+    { value: 5, label: 'Account roles' },
   ],
   stack: [
     'Next.js 15',
-    'React',
+    'React 19',
     'TypeScript',
     'Three.js',
-    'React Three Fiber',
-    'PixiJS',
-    'Zustand',
-    'Tailwind CSS',
+    'React Three Fiber + drei',
+    'three-gpu-pathtracer',
+    'WebXR',
+    'PixiJS 8',
+    'Zustand 5',
+    'Tailwind CSS 4',
+    'driver.js',
     'FastAPI',
     'SQLAlchemy',
-    'Claude API',
+    'Anthropic SDK',
     'MCP',
+    'Vercel',
   ],
   architecture: [
-    { title: 'packages/core', text: 'Pure TypeScript engine — geometry, snapping, collision and undoable commands.' },
-    { title: 'apps/web', text: 'Next.js studio: 2D (PixiJS), 3D (Three.js) and the walkthrough, all reading one model.' },
-    { title: 'apps/site', text: 'Prerendered marketing site — features, plans, pricing and the video manual.' },
-    { title: 'backend', text: 'FastAPI + SQLAlchemy storage service with an optional Claude-powered planner.' },
+    { title: 'packages/core', text: 'The project model and editor engine in plain TypeScript: geometry, snapping, collision, units and commands with exact inverses, so undo is precise and nothing depends on the DOM or Three.js.' },
+    { title: 'apps/web', text: 'The Next.js studio. The 2D plan (PixiJS), the 3D view (React Three Fiber) and the walkthrough all read one project. Middleware and API routes check the signed session role, sign client links and proxy the storage service.' },
+    { title: 'apps/web/src/lib', text: 'The selling side: estimate, budget swaps, design options, feedback links, leads, branding, proposal PDF, panoramas and AR alignment, plus the 20 MCP tools that let an AI assistant build a project.' },
+    { title: 'backend', text: 'An optional FastAPI + SQLAlchemy store for projects, behind a shared token, with a Claude-backed planner for the in-editor assistant when an Anthropic key is configured.' },
   ],
 
   why: {
     intro:
-      'Designing a home usually means a CAD tool for the plan, a separate renderer for 3D, PDFs emailed back and forth, and clients who struggle to read a floor plan. Interior Studio puts that whole loop in one browser tab.',
+      'An interior designer’s week is a CAD drawing, a separate renderer, a spreadsheet of quantities, a PDF of products and a WhatsApp thread where the client tries to explain which sofa they meant. Interior Studio is the one tab where the design, the price and the client’s answer live together.',
     points: [
       {
         icon: ViewInArRoundedIcon,
         title: 'One model, every view',
-        text: 'The 2D plan, the 3D scene and the walkthrough all derive from the same project, so they can never drift apart.',
+        text: 'Plan, 3D, walkthrough, render, 360° view, AR and drawings are all made from the same project, so a wall moved in the plan is solid in the walkthrough on the next frame.',
       },
       {
-        icon: GroupsRoundedIcon,
-        title: 'Clients understand faster',
-        text: 'Instead of reading dimensions, a client walks through the rooms, sits on the sofa and opens the doors.',
+        icon: DirectionsWalkRoundedIcon,
+        title: 'Clients see it before it is built',
+        text: 'Instead of reading dimensions, a client walks the rooms, opens doors, looks round a 360° view on their phone or stands a sofa on their own floor in AR.',
       },
       {
-        icon: RocketLaunchRoundedIcon,
-        title: 'From brief to layout in minutes',
-        text: 'Start from a furnished 1, 2 or 3 BHK plan, or describe the home and let AI draw the first version.',
+        icon: CalculateRoundedIcon,
+        title: 'The price follows the design',
+        text: 'Quantities, budget swaps and option totals are worked out from what is drawn, so the estimate never lags behind the last change.',
       },
       {
-        icon: LockRoundedIcon,
-        title: 'Safe to share',
-        text: 'Client links are view-only, watermarked with the recipient’s name, expire on a date you pick and log every open.',
+        icon: RateReviewRoundedIcon,
+        title: 'Approval without a call',
+        text: 'The client marks each piece Looks good or Change this, picks an option and sends it back as a link that drops into the designer’s feedback inbox.',
       },
     ],
     audience: [
-      { title: 'Interior designers & architects', text: 'Plan, furnish, present and hand over drawings from one tool.' },
-      { title: 'Homeowners', text: 'Try layouts and finishes before spending on a renovation.' },
-      { title: 'Builders & real estate', text: 'Show buyers a walkable version of each BHK layout.' },
-      { title: 'Students', text: 'Learn space planning with real dimensions and instant 3D feedback.' },
+      { title: 'Interior designers and studios', text: 'Design, present, price and win the job, with the team on designer, admin and super-admin accounts.' },
+      { title: 'Clients and homeowners', text: 'Open a link on any phone, walk through the design, compare options and approve it. No account needed.' },
+      { title: 'Contractors on site', text: 'A read-only site view with the plan, 3D, walkthrough, a quantities list without money, and the PDF and CAD drawings.' },
+      { title: 'Furniture sellers', text: 'Their products, prices, buy links and 3D models appear in designs, estimates and the client’s shopping list.' },
     ],
   },
 
   solves: [
     {
-      problem: 'Clients can’t picture a 2D floor plan.',
-      solution: 'Press 2 for an instant 3D view, or Walk to explore the home in first person.',
-    },
-    {
-      problem: 'Plan and 3D model fall out of sync.',
-      solution: 'A single source of truth — edit a wall once and every view updates on the next frame.',
+      problem: 'Clients can’t read a floor plan.',
+      solution: 'Press 2 for 3D or Walk to step inside. Room labels show each room’s size and area, and a client link includes the walkthrough unless you switch it off.',
     },
     {
       problem: 'Starting from a blank page is slow.',
-      solution: 'Six ready-made home plans with carpet area and room-by-room breakdowns, plus AI-built plans from a brief.',
+      solution: 'Twelve furnished plans with footprint, carpet area, rooms and furniture count to compare first, an AI builder that draws a plan from a brief, or trace a photographed paper sketch.',
     },
     {
-      problem: 'Hand sketches have to be redrawn.',
-      solution: 'Import a photo of a paper sketch, calibrate its scale and trace walls straight over it.',
+      problem: 'Furniture is placed where it doesn’t fit.',
+      solution: 'Will it fit marks every catalogue card Fits, Just fits, Too big or Too tall for the chosen room, and a piece being moved turns amber or red when it touches another piece, a wall or a doorway.',
     },
     {
-      problem: 'Shared drawings leak or get copied.',
-      solution: 'Watermarked, read-only client links with expiry, optional passcode and an activity log.',
+      problem: 'Renders need a separate tool.',
+      solution: 'Photoreal render path-traces the current 3D view in the browser at HD to 2K, using the same sun and clouds, and the PNG can carry the studio’s badge.',
     },
     {
-      problem: 'Contractors need proper drawings.',
-      solution: 'To-scale PDF sets with title block, area schedule and dimensions, plus DXF for CAD.',
+      problem: 'Quoting takes an evening with a spreadsheet.',
+      solution: 'The cost estimate measures furniture, paint (with litres), flooring with wastage, ceiling, skirting, doors and windows, then adds the design fee and GST. Every rate can be typed over and the whole thing exported as CSV.',
     },
     {
-      problem: 'Work gets lost.',
-      solution: 'Autosaves to the browser within half a second and syncs to the backend; JSON import and export.',
+      problem: 'The design is over the client’s budget.',
+      solution: 'Fit to budget suggests cheaper products of the same kind and size from the catalogue (or upgrades when there is room) and saves them as a separate design option to compare.',
     },
     {
-      problem: 'New tools take time to learn.',
-      solution: 'A 25-stop guided tour, a live shortcut sheet and a 13-chapter video manual.',
+      problem: 'Feedback arrives as vague messages.',
+      solution: 'On the link the client approves or questions each piece with a note, chooses an option and sends it back by WhatsApp or email. Show takes the designer straight to that piece.',
+    },
+    {
+      problem: 'Shared designs get copied.',
+      solution: 'Client links are signed, expire on a date you choose, can have a passcode, are watermarked with the recipient’s name and have no export, download or printing.',
     },
   ],
 
   features: [
-    { icon: ArchitectureRoundedIcon, title: '2D floor plan editor', text: 'Walls, doors, windows, rooms, grid snapping, measuring, box-select and exact undo/redo.' },
-    { icon: ViewInArRoundedIcon, title: 'Real-time 3D', text: 'The same model in 3D with move / rotate / scale handles, camera and lighting presets and PNG export.' },
-    { icon: DirectionsWalkRoundedIcon, title: 'First-person walkthrough', text: 'WASD movement with collision, doors that open, furniture you can sit on, stairs, a lift and a minimap.' },
-    { icon: AutoAwesomeRoundedIcon, title: 'AI design assistant', text: '“Add a grey sofa near the window” — changes are previewed and applied only when you confirm.' },
-    { icon: SmartToyRoundedIcon, title: 'AI-built plans & MCP', text: 'Generate a plan with your own Claude or OpenAI key, or let Claude Desktop / Cursor build it over MCP.' },
-    { icon: HomeWorkRoundedIcon, title: 'Ready-made home plans', text: '1 BHK, 2 BHK, 3 BHK, studio and single-room starters — fully furnished and measured.' },
-    { icon: ChairRoundedIcon, title: '70+ piece catalogue', text: 'Real-sized furniture and appliances, from sofas to split ACs, ceiling fans and pooja units.' },
-    { icon: PaletteRoundedIcon, title: 'Materials & finishes', text: 'Wood, stone, metal, fabric, glass and paint for walls, floors and furniture.' },
-    { icon: ImageRoundedIcon, title: 'Paper sketch underlay', text: 'Photograph a hand-drawn plan, scale it to a known length and trace over it.' },
-    { icon: PictureAsPdfRoundedIcon, title: 'PDF & DXF drawings', text: 'To-scale drawing sets with title block, area schedule and door swings — with or without watermark.' },
-    { icon: ShareRoundedIcon, title: 'Secure client links', text: 'View-only, watermarked, expiring links with optional passcode; every open is logged.' },
-    { icon: GroupsRoundedIcon, title: 'Accounts & roles', text: 'Architect (owner), Collaborator (edit) and Client (read-only) permissions.' },
-    { icon: CloudSyncRoundedIcon, title: 'Autosave & sync', text: 'Offline-first: saved to the browser instantly, synced to the server when it’s running.' },
-    { icon: TourRoundedIcon, title: 'Guided tour & manual', text: 'In-app tour of every tool, a shortcut sheet on ?, and a recorded video manual.' },
+    { icon: ArchitectureRoundedIcon, title: '2D floor plan', text: 'Walls, doors (in, out or both ways, single or double), windows, rooms, measuring, grid snapping, box select, exact undo and metres, centimetres, feet and inches or inches.' },
+    { icon: HomeWorkRoundedIcon, title: 'Plan gallery', text: 'Twelve furnished plans, including a duplex, a two-storey house on a 35 × 50 ft plot and three finished street elevations, each with areas, rooms and furniture count.' },
+    { icon: ChairRoundedIcon, title: 'Catalogue and fit checks', text: 'Over 100 pieces built from real parts, facade pieces, dividers and curtains, stairs and lifts, drag and drop, and a fit verdict per room on every card.' },
+    { icon: PaletteRoundedIcon, title: 'Materials', text: 'Over 100 finishes with textures drawn in the browser: woods, marbles, tiles, concrete, brick, metals, fabrics and glass, with a different finish allowed on each side of a wall.' },
+    { icon: ViewInArRoundedIcon, title: '3D view panel', text: 'Dollhouse with a wall cut, Exterior, a rendered Plan and Walk, floor-by-floor or all floors pulled apart, sun and clouds, room labels and a turntable.' },
+    { icon: DirectionsWalkRoundedIcon, title: 'First-person walkthrough', text: 'Collision with walls and furniture, doors, seats, stairs and a lift, routes drawn on the floor, a minimap, third-person and free cameras, and MP4 recording.' },
+    { icon: CameraAltRoundedIcon, title: 'Photoreal render', text: 'A GPU path tracer with Draft, High and Ultra quality at HD to 2K, plus PNG snapshots and PDF and DXF drawing sets with or without a watermark.' },
+    { icon: ThreeSixtyRoundedIcon, title: '360° views and AR', text: 'Quick or path-traced panoramas you look round by dragging or moving the phone, a single piece or a whole room in AR on Android (WebXR) and iPhone.' },
+    { icon: StorefrontRoundedIcon, title: 'Seller products', text: 'Products with price, seller, SKU, buy link, WhatsApp number, finishes and an optional .glb model shown at real size, added by hand or imported from a catalogue file.' },
+    { icon: CalculateRoundedIcon, title: 'Estimate and proposal', text: 'A bill of quantities measured from the design, editable rates, CSV export, and a branded proposal PDF with renders, plans, product cards, terms and a place to sign.' },
+    { icon: SavingsRoundedIcon, title: 'Budget and options', text: 'Fit to budget suggests swaps to meet a figure, and design options (A, B, C…) each keep their own total for the client to compare.' },
+    { icon: ShareRoundedIcon, title: 'Client links', text: 'View only or can edit, expiry and passcode, walkthrough on or off, prices and a shopping list on or off. The link carries the design, so it opens without a server.' },
+    { icon: RateReviewRoundedIcon, title: 'Feedback and leads', text: 'Per-piece approval, option choice and budget requests come back into a feedback inbox. A Book a consultation form on links fills a Leads list with status and notes.' },
+    { icon: AutoAwesomeRoundedIcon, title: 'AI assistant', text: 'Ctrl+K: “add a grey sofa near the window”. Changes are previewed and applied only when you confirm, using built-in rules or Claude when the server has a key.' },
+    { icon: SmartToyRoundedIcon, title: 'AI plan builder and MCP', text: 'Describe a home and have it drawn with your own Claude or OpenAI key, or let Claude Desktop, Cursor, Codex or Claude Code build it with 20 studio tools over MCP.' },
+    { icon: AdminPanelSettingsRoundedIcon, title: 'Roles and themes', text: 'Super admin, admin, designer, contractor and viewer, checked on the server; light, dark or system theme; guided tour; phone layouts for client links and the walkthrough.' },
   ],
 
   steps: [
-    { icon: LockRoundedIcon, title: 'Sign in', text: 'Open the studio and sign in. Clients never need an account — they open the link you send them.' },
-    { icon: HomeWorkRoundedIcon, title: 'Start a project', text: 'New project → compare plans in the gallery → Use this plan. Or pick Blank canvas and start from nothing.' },
-    { icon: ArchitectureRoundedIcon, title: 'Draw the structure', text: 'B for walls, D for doors, N for windows, R for rooms, M to measure. Or trace over an imported paper sketch.' },
-    { icon: ChairRoundedIcon, title: 'Furnish it', text: 'Furniture tab → search or filter by room → click a piece → click where it goes. Drag, nudge with arrows, rotate with [ and ].' },
-    { icon: PaletteRoundedIcon, title: 'Style it', text: 'Select a wall, floor or piece and click a finish in the Materials tab, or set a custom colour.' },
-    { icon: DirectionsWalkRoundedIcon, title: 'See it in 3D and walk it', text: 'Press 2 for 3D and orbit around. Press Walk, then WASD to move and E to open doors or sit down.' },
-    { icon: AutoAwesomeRoundedIcon, title: 'Ask the AI', text: 'Ctrl+K, type what you want, review the proposed changes and press Apply.' },
-    { icon: ShareRoundedIcon, title: 'Export and share', text: 'Export a PDF set, DXF, PNG or JSON — or use the share icon to create a client link.' },
+    { icon: LoginRoundedIcon, title: 'Sign in (or open a client link)', text: 'The live demo opens on a sign-in page. There is no guest mode, so the studio needs an account set up by its owner. Clients don’t: they open the read-only link a designer sends them.' },
+    { icon: HomeWorkRoundedIcon, title: 'Start a project', text: 'New project, compare plans in the gallery, then Use this plan. Or pick Blank canvas, trace a paper sketch, or have the AI builder draw one from a brief.' },
+    { icon: ArchitectureRoundedIcon, title: 'Draw and furnish', text: 'B walls, D doors, N windows, R rooms, M measure. Drag pieces from the Furniture tab onto the plan, and pick a room under Will it fit to see what fits.' },
+    { icon: PaletteRoundedIcon, title: 'Finish it', text: 'Select a wall, floor or piece and click a finish in the Materials tab. In 3D, click one face of a wall to finish only that side.' },
+    { icon: DirectionsWalkRoundedIcon, title: 'Look and walk', text: 'Press 2, open the View panel for Dollhouse, Exterior or All floors, then Walk: WASD to move, E for doors and seats, double-click the floor to walk there.' },
+    { icon: CameraAltRoundedIcon, title: 'Render and present', text: 'Export, then Photoreal render or 360° panorama. AR in the top bar puts a room on the client’s floor through a phone camera.' },
+    { icon: CalculateRoundedIcon, title: 'Price and share', text: 'The calculator icon opens the estimate, the megaphone has Fit to budget and the proposal, and the share icon makes a client link with the options you choose.' },
+    { icon: DnsRoundedIcon, title: 'Beyond the demo', text: 'Connected to its FastAPI storage service, projects sync across devices and client links always show the latest saved version; with an Anthropic key on the server, the assistant plans with Claude.' },
   ],
   shortcuts: [
     { keys: ['V'], action: 'Select' },
@@ -159,75 +178,79 @@ export default {
     { keys: ['D', 'N'], action: 'Door / window' },
     { keys: ['R'], action: 'Room' },
     { keys: ['M'], action: 'Measure' },
+    { keys: ['H'], action: 'Pan (or hold Space)' },
     { keys: ['1', '2'], action: 'Plan / 3D' },
     { keys: ['F'], action: 'Fit to screen' },
-    { keys: ['G', 'R', 'S'], action: 'Grab / rotate / scale' },
+    { keys: ['G', 'R', 'S'], action: 'Grab / rotate / scale in 3D' },
+    { keys: ['[', ']'], action: 'Rotate 15°' },
     { keys: ['Ctrl', 'K'], action: 'AI assistant' },
     { keys: ['Ctrl', 'Z'], action: 'Undo' },
     { keys: ['Ctrl', 'D'], action: 'Duplicate' },
-    { keys: ['?'], action: 'Shortcuts & tour' },
+    { keys: ['Ctrl', 'S'], action: 'Save now' },
+    { keys: ['Ctrl', 'B'], action: 'Hide the left panel' },
+    { keys: ['?'], action: 'Shortcuts and tour' },
   ],
 
   screenshots: [
     {
       src: shot('01-dashboard.webp'),
-      icon: DesignServicesRoundedIcon,
-      title: 'Studio dashboard',
-      text: 'After signing in you land on your projects and the ready-made house plans. Start a new project, import a JSON file or reopen a saved design from here.',
+      icon: DashboardRoundedIcon,
+      title: 'Projects dashboard',
+      text: 'Signed in as a super admin: three projects saved in this browser, the ready-made plans below, and buttons for the Platform, Team and Leads pages, the default unit, import and the light, dark or system theme. The pill on the left says projects are local only because no storage service is connected.',
     },
     {
       src: shot('02-plan-gallery.webp'),
       icon: HomeWorkRoundedIcon,
-      title: 'Compare plans before you commit',
-      text: 'The plan gallery filters 1, 2 and 3 BHK, studio and single-room layouts and shows footprint, carpet area, a room-by-room breakdown and how much furniture comes with each one.',
+      title: 'Compare plans before you start',
+      text: 'The plan gallery with the two-storey house on a 35 × 50 ft plot selected: 3 floors, 494 m² carpet area, 5 bedrooms and 120 pieces of furniture, with every room’s area and what the plan is good for. Filters cover 1 to 3 BHK, duplex, house elevations, studio, single room and blank.',
     },
     {
       src: shot('03-floor-plan.webp'),
       icon: ArchitectureRoundedIcon,
-      title: '2D floor plan editor',
-      text: 'The furniture catalogue sits on the left with search and room filters, the plan in the middle shows labelled rooms and wall lengths, and the properties panel on the right edits whatever you select.',
+      title: 'Floor plan in the light theme',
+      text: 'The 3 BHK apartment as ink on paper, with the L-shaped sofa selected: position, rotation, footprint, a ₹75,000 unit price and See it in a room (AR) on the right. On the left, every catalogue card says whether it fits the Living & Dining room.',
     },
     {
-      src: shot('04-move-rotate.webp'),
-      icon: ConstructionRoundedIcon,
-      title: 'Moving and rotating furniture',
-      text: 'Selecting a piece opens its properties — exact position, rotation, scale, colour and material. Drag to move, use the arrow keys to nudge and [ ] to rotate by 15°.',
-    },
-    {
-      src: shot('05-materials.webp'),
-      icon: PaletteRoundedIcon,
-      title: 'Painting a wall',
-      text: 'The Materials library applies wood, stone, metal, fabric, glass or paint to the selected wall, floor or object. Colour and finish travel together into the 3D view.',
-    },
-    {
-      src: shot('06-3d-top.webp'),
+      src: shot('04-3d-dollhouse.webp'),
       icon: ViewInArRoundedIcon,
-      title: 'Instant 3D — top view',
-      text: 'Press 2 and the same plan appears in 3D with materials applied. Numpad keys jump to top, front, side or perspective viewpoints with an eased camera flight.',
+      title: 'Dollhouse view',
+      text: 'The same apartment in 3D with the walls cut down to 1.7 m and room labels giving each room’s size and area. The View panel sets the cut, the time of day, clouds, furniture on or off and the graphics quality, and names the graphics card in use.',
     },
     {
-      src: shot('07-3d-orbit.webp'),
-      icon: ViewInArRoundedIcon,
-      title: 'Orbit, light and transform in 3D',
-      text: 'Orbit around the model, switch lighting from daylight to evening, and move pieces precisely Blender-style with G / R / S plus an axis lock and a typed distance.',
+      src: shot('05-all-floors.webp'),
+      icon: LayersRoundedIcon,
+      title: 'Every floor at once',
+      text: 'The two-storey house with All floors on: ground floor, first floor and roof terrace pulled 2.7 m apart, each with a clickable tag, so you can see the stacked staircase, the car porch and the terraces together.',
     },
     {
-      src: shot('08-share-link.webp'),
-      icon: ShareRoundedIcon,
-      title: 'Sharing with a client',
-      text: 'Name the recipient, choose view-only or can-edit, set an expiry and an optional passcode, then copy the link. The recipient’s name becomes the watermark.',
+      src: shot('06-walkthrough.webp'),
+      icon: DirectionsWalkRoundedIcon,
+      title: 'Walking through the living room',
+      text: 'First person in the Living & Dining room with the side panels hidden: the sofa, the dining table and chairs, and a ceiling fan above. The minimap shows where you stand, and the bar below lists the keys for moving, doors, ceiling, navigation, cameras and recording.',
     },
     {
-      src: shot('09-client-view.webp'),
+      src: shot('07-photoreal-render.webp'),
+      icon: CameraAltRoundedIcon,
+      title: 'Photoreal render of the facade',
+      text: 'The modern elevation house path-traced from its Exterior view at 4:30 PM: 1280 × 720 at High quality, rendered in the browser on the graphics card and ready to download as a PNG, with an optional studio badge.',
+    },
+    {
+      src: shot('08-cost-estimate.webp'),
+      icon: CalculateRoundedIcon,
+      title: 'Cost estimate from the design',
+      text: 'Wall paint measured at 4,918.7 sq ft (about 84 L for two coats), three floor finishes with 8% wastage, ceiling, skirting along the room perimeters, and 9 doors and 9 windows, each with a rate you can type over. At the bottom, the ₹18,14,696 subtotal gets a 10% design fee and then GST.',
+    },
+    {
+      src: shot('09-fit-to-budget.webp'),
+      icon: SavingsRoundedIcon,
+      title: 'Fit to budget',
+      text: 'The ₹23,55,476 design against a ₹23,00,000 budget. Swapping the sofa, dining table, beds and TV unit for products from the sample seller catalogue brings it to ₹22,94,210, ₹5,790 under. Each swap can be changed or kept, then saved as a new design option.',
+    },
+    {
+      src: shot('10-client-link.webp'),
       icon: GroupsRoundedIcon,
       title: 'What the client sees',
-      text: 'A watermarked, read-only view with a design summary — carpet area, room-by-room areas and the furniture schedule — and no way to edit, export or print.',
-    },
-    {
-      src: shot('10-shortcuts.webp'),
-      icon: TourRoundedIcon,
-      title: 'Shortcuts and guided tour',
-      text: 'Press ? for the live keyboard reference, then Take the tour for a 25-stop walkthrough of every tool with Back, Next and Skip at each step.',
+      text: 'The view-only link opened without signing in: watermarked with the client’s name, access ending in 14 days, Option A and Budget fit with their totals and an I prefer this button, and a shopping list of every piece with seller and price.',
     },
   ],
 };
