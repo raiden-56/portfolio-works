@@ -40,6 +40,23 @@ export const CATEGORIES = [
 
 const raw = [
   {
+    name: "dream-interior-design",
+    title: "Dream Interior Design",
+    image: shot(
+      "6ac4e286f2213900086551f2",
+      "screenshot_2026-10-06-12-00-12-0000.webp",
+    ),
+    url: "https://interior-design-lemon-one.vercel.app",
+    pinned: true, // shown first in All projects
+    source: "GitHub",
+    publishedAt: "2026-10-06",
+    category: "Business",
+    featured: true,
+    description:
+      "Browser-based interior design studio — draw a 2D floor plan, see it in 3D, walk through it and share it with clients.",
+    tags: ["3D", "Floor plans", "AI"],
+  },
+  {
     name: "sante",
     title: "SANTHE",
     image: null,
@@ -366,21 +383,6 @@ const raw = [
       "My personal portfolio with an animated intro — who I am, what I build and how to reach me.",
     tags: ["Portfolio", "Animation"],
     visible: false,
-  },
-  {
-    name: "dream-interior-design",
-    title: "Dream Interior Design",
-    image: shot(
-      "6ac4e286f2213900086551f2",
-      "screenshot_2026-10-06-12-00-12-0000.webp",
-    ),
-    source: "GitHub",
-    publishedAt: "2026-10-06",
-    category: "Business",
-    featured: true,
-    description:
-      "Browser-based interior design studio — draw a 2D floor plan, see it in 3D, walk through it and share it with clients.",
-    tags: ["3D", "Floor plans", "AI"],
   },
   {
     name: "layora",

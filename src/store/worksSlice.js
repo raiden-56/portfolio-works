@@ -110,7 +110,10 @@ export const selectFilteredProjects = createSelector(
       az: byName,
       za: (a, b) => byName(b, a),
     };
-    return [...list].sort(sorters[sort]);
+    // Pinned projects lead the default "newest" order.
+    const pinnedFirst = (a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0);
+    const order = sort === 'newest' ? (a, b) => pinnedFirst(a, b) || sorters.newest(a, b) : sorters[sort];
+    return [...list].sort(order);
   },
 );
 
