@@ -15,6 +15,7 @@ export const FAVORITE_PROJECTS = [
   "organization-tree",
   "homehub",
   "sante",
+  "reimbursify",
   "studyhub",
   "claimpilot",
   "leaveflow",
