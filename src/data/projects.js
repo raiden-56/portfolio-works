@@ -40,6 +40,19 @@ export const CATEGORIES = [
 
 const raw = [
   {
+    name: "reimbursify",
+    title: "Reimbursify",
+    image: null,
+    url: "https://raiden-56.github.io/Reimbursify-/",
+    source: "GitHub",
+    publishedAt: "2026-12-09",
+    category: "Finance",
+    featured: true,
+    description:
+      "Expense reimbursements for Indian teams: snap a receipt, check it against policy, route approvals and record the payout.",
+    tags: ["Receipt OCR", "Approvals", "GST"],
+  },
+  {
     name: "dream-interior-design",
     title: "Dream Interior Design",
     image: shot(

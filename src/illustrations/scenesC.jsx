@@ -1391,3 +1391,86 @@ export function QuickCart({ p }) {
     </g>
   );
 }
+
+/** A receipt under a scanning line, a dashed hand-off to a claim card whose approval steps tick
+ *  along, and a rupee coin dropping back into a wallet: Reimbursify. */
+export function ReceiptRefund({ p }) {
+  const zig = Array.from({ length: 9 }, (_, i) => `L${-46 + (i + 0.5) * (92 / 9)} 80 L${-46 + (i + 1) * (92 / 9)} 74`).join(' ');
+  const lines = [-44, -32, -20, -8, 4];
+  return (
+    <g>
+      {/* Receipt being read */}
+      <At x={128} y={172} s={0.84} cls="ill-float-sm">
+        <path d={`M-46 -78 H46 V74 ${zig} Z`} fill={W} />
+        <rect x={-34} y={-66} width={52} height={7} rx={3.5} fill={INK} />
+        <rect x={-34} y={-54} width={36} height={4} rx={2} fill={MUTE} />
+        {lines.map((y, i) => (
+          <g key={y}>
+            <rect x={-34} y={y} width={i % 2 ? 34 : 44} height={4} rx={2} fill={LINE} />
+            <rect x={18} y={y} width={16} height={4} rx={2} fill={LINE} />
+          </g>
+        ))}
+        <rect x={-34} y={18} width={30} height={4} rx={2} fill={p.mainLight} />
+        <text x={-34} y={30} fontSize={7} fontWeight={700} fill={p.main} fontFamily={SANS}>
+          GST
+        </text>
+        <line x1={-34} y1={42} x2={34} y2={42} stroke={LINE} strokeWidth={2} strokeDasharray="4 3" />
+        <text x={-34} y={60} fontSize={10} fontWeight={800} fill={INK} fontFamily={SANS}>
+          Total
+        </text>
+        <text x={34} y={60} textAnchor="end" fontSize={11} fontWeight={800} fill={INK} fontFamily={SANS}>
+          ₹1,050
+        </text>
+        {/* scanning line */}
+        <g className="ill-scan">
+          <rect x={-52} y={-74} width={104} height={14} fill={p.accent} opacity={0.14} />
+          <rect x={-52} y={-61} width={104} height={3} rx={1.5} fill={p.accent} />
+        </g>
+      </At>
+
+      {/* Read and checked */}
+      <At x={170} y={114} cls="ill-pop">
+        <circle r={13} fill={LEAF} />
+        <path d="M-6 0 L-2 4 L6 -5" fill="none" stroke={W} strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+      </At>
+
+      {/* Hand-off to the claim */}
+      <path className="ill-march" d="M174 168 C204 168 212 136 238 136" fill="none" stroke={p.mainLight} strokeWidth={3} strokeDasharray="6 6" strokeLinecap="round" />
+
+      {/* Claim card with its approval steps */}
+      <At x={296} y={136} cls="ill-float">
+        <rect x={-58} y={-40} width={116} height={80} rx={10} fill={W} />
+        <rect x={-46} y={-28} width={54} height={7} rx={3.5} fill={INK} />
+        <rect x={-46} y={-16} width={34} height={4} rx={2} fill={MUTE} />
+        <text x={46} y={-18} textAnchor="end" fontSize={11} fontWeight={800} fill={p.main} fontFamily={SANS}>
+          ₹1,050
+        </text>
+        <line x1={-40} y1={14} x2={40} y2={14} stroke={SURF} strokeWidth={4} strokeLinecap="round" />
+        <line className="ill-grow" x1={-40} y1={14} x2={14} y2={14} stroke={p.main} strokeWidth={4} strokeLinecap="round" />
+        {[-40, -13, 14].map((x) => (
+          <g key={x}>
+            <circle cx={x} cy={14} r={7} fill={p.main} />
+            <path d={`M${x - 3} 14 l2 2 l4 -4`} fill="none" stroke={W} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        ))}
+        <circle className="ill-pulse" cx={40} cy={14} r={7} fill={p.accent} />
+        <rect x={-46} y={28} width={44} height={4} rx={2} fill={LINE} />
+      </At>
+
+      {/* Money back: a rupee coin into the wallet */}
+      <At x={302} y={222}>
+        <g className="ill-drop">
+          <circle cx={0} cy={-46} r={11} fill={GOLD} />
+          <circle cx={0} cy={-46} r={7.5} fill="none" stroke={GOLD_D} strokeWidth={1.5} />
+          <text x={0} y={-42} textAnchor="middle" fontSize={10} fontWeight={800} fill={GOLD_D} fontFamily={SANS}>
+            ₹
+          </text>
+        </g>
+        <rect x={-36} y={-20} width={72} height={42} rx={9} fill={p.mainDark} />
+        <rect x={-36} y={-20} width={72} height={14} rx={7} fill={p.main} />
+        <rect x={10} y={-2} width={26} height={16} rx={6} fill={p.main} />
+        <circle cx={22} cy={6} r={3} fill={GOLD} />
+      </At>
+    </g>
+  );
+}

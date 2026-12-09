@@ -82,6 +82,7 @@ const ART = {
   'fit-core': art(C.GymPulse, 'lime', 'squares', 'lines'),
   'wedding-invitation': art(C.InvitationArch, 'champagne', 'arch', 'sparkle'),
   sante: art(C.QuickCart, 'forest', 'circle', 'dots'),
+  reimbursify: art(C.ReceiptRefund, 'ledger', 'circle', 'dots'),
 };
 
 const CATEGORY_ICON = {

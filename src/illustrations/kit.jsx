@@ -59,6 +59,8 @@ export const PALETTES = {
   mint: pal('#12a37b', '#0b6e53', '#b4ead8', '#effaf6', '#d3f2e7', '#07150f', '#0f3326', '#6366f1', '#c7d2fe'),
   // The Invitation Atelier's champagne gold with a burgundy accent
   champagne: pal('#a8874a', '#6f5a2e', '#ecdcb6', '#fbf7ee', '#f1e6cc', '#1a1408', '#3a2e16', '#9f1239', '#fecdd3'),
+  // deep ledger green with a terracotta accent (Reimbursify)
+  ledger: pal('#2c5545', '#1c3a2f', '#bcd6c9', '#f1f6f3', '#d8e8df', '#08130e', '#15302a', '#c8735a', '#f3cdbf'),
 };
 
 export const d = (s) => ({ animationDelay: `${s}s` });
