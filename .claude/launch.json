@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],
       "port": 5173
+    },
+    {
+      "name": "new-portfolio",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "C:/practise-folder/repos/new-portfolio", "run", "dev", "--", "--port", "5800", "--strictPort"],
+      "port": 5800
     }
   ]
 }
