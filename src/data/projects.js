@@ -60,7 +60,7 @@ const raw = [
       "6ac4e286f2213900086551f2",
       "screenshot_2026-10-06-12-00-12-0000.webp",
     ),
-    url: "https://interior-design-lemon-one.vercel.app",
+    url: "https://planwalk-app.vercel.app/login",
     pinned: true, // shown first in All projects
     source: "GitHub",
     publishedAt: "2026-10-06",

@@ -21,7 +21,7 @@ import CameraAltRoundedIcon from '@mui/icons-material/CameraAltRounded';
 import DnsRoundedIcon from '@mui/icons-material/DnsRounded';
 
 // Case study for https://github.com/raiden-56/Interior-design (Interior Studio), as of commit ea1dc22.
-// Live studio: https://interior-design-lemon-one.vercel.app (Vercel). It opens on /login and has no guest mode.
+// Live studio: https://planwalk-app.vercel.app/login (Vercel; was interior-design-lemon-one.vercel.app). It has no guest mode.
 // Screenshots: the hosted accounts are not ours to use, so apps/web was built and served on localhost
 // (`next build` + `next start`) with AUTH_SECRET and AUTH_ACCOUNTS set for that one process only: a throwaway
 // super-admin test account whose random password was generated in the capture script and typed only into the
